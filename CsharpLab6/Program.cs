@@ -15,6 +15,8 @@ namespace CsharpLab6
             menu.Add("1.2", "Калькулятор: делегат как параметр (Calculate)", Task1_2);
             menu.Add("2.1", "Расширяющий метод string.IsPalindrome()", Task2_1);
             menu.Add("2.2", "Расширяющий метод List<int>.SumEven()", Task2_2);
+            menu.Add("3.1", "Анонимный тип из объекта Book", Task3_1);
+            menu.Add("3.2", "Массив анонимных типов (координаты)", Task3_2);
 
             menu.Run();
         }
@@ -118,6 +120,69 @@ namespace CsharpLab6
             catch (OverflowException)
             {
                 Console.WriteLine("Ошибка: сумма чётных элементов вышла за пределы диапазона типа int.");
+            }
+        }
+        /// <summary>
+        /// Задание 3.1: проекция объекта Book в анонимный тип
+        /// </summary>
+        static void Task3_1()
+        {
+            Console.WriteLine("\n--- Задание 3.1: Анонимный тип из объекта ---");
+
+            string title = ConsoleHelper.ReadString("Введите название книги");
+            string author = ConsoleHelper.ReadString("Введите автора книги");
+            int currentYear = DateTime.Now.Year;
+            int year = ConsoleHelper.ReadInt(
+                "Введите год издания",
+                validator: y => y >= 1 && y <= currentYear,
+                validationError: $"Год издания должен быть от 1 до {currentYear}.");
+
+            var book = new Book
+            {
+                Title = title,
+                Author = author,
+                Year = year
+            };
+
+            var bookInfo = new
+            {
+                book.Title,
+                book.Author
+            };
+
+            Console.WriteLine($"Исходный объект Book: \"{book.Title}\", {book.Author} ({book.Year} г.)");
+            Console.WriteLine($"Анонимный объект:     Title = \"{bookInfo.Title}\", Author = \"{bookInfo.Author}\"");
+        }
+
+        /// <summary>
+        /// Задание 3.2: массив из 5 объектов анонимного типа со случайными координатами
+        /// </summary>
+        static void Task3_2()
+        {
+            Console.WriteLine("\n--- Задание 3.2: Массив анонимных типов ---");
+
+            int min = ConsoleHelper.ReadInt("Введите минимальное значение координаты");
+                
+
+            int max = ConsoleHelper.ReadInt(
+                "Введите максимальное значение координаты",
+                validator: v => v >= min,
+                validationError: $"Максимальное значение должно быть не меньше {min}");
+
+
+            var coordinates = new[]
+            {
+                new { X = Random.Shared.Next(min, max + 1), Y = Random.Shared.Next(min, max + 1) },
+                new { X = Random.Shared.Next(min, max + 1), Y = Random.Shared.Next(min, max + 1) },
+                new { X = Random.Shared.Next(min, max + 1), Y = Random.Shared.Next(min, max + 1) },
+                new { X = Random.Shared.Next(min, max + 1), Y = Random.Shared.Next(min, max + 1) },
+                new { X = Random.Shared.Next(min, max + 1), Y = Random.Shared.Next(min, max + 1) }
+            };
+
+            Console.WriteLine("\nСгенерированные точки:");
+            for (int i = 0; i < coordinates.Length; i++)
+            {
+                Console.WriteLine($"Точка {i + 1}: X = {coordinates[i].X}, Y = {coordinates[i].Y}");
             }
         }
     }
