@@ -19,6 +19,7 @@ namespace CsharpLab6
             menu.Add("3.2", "Массив анонимных типов (координаты)", Task3_2);
             menu.Add("4.1", "Кот и декоратор подсчёта мяуканий", Task4_1);
             menu.Add("4.2", "Интерфейс Мяуканье: вызов meow() для набора объектов", Task4_2);
+            menu.Add("4.3", "Количество мяуканий: подсчёт после работы метода", Task4_3);
 
             menu.Run();
         }
@@ -229,6 +230,7 @@ namespace CsharpLab6
                 item.meow();
             }
         }
+        static void MakeAllMeow(params IMeowable[] meowables) => MakeAllMeow((IEnumerable<IMeowable>)meowables);
 
         static void Task4_2()
         {
@@ -286,6 +288,58 @@ namespace CsharpLab6
 
             Console.WriteLine("\nРезультат вызова MakeAllMeow для введённых объектов:");
             MakeAllMeow(userGroup);
+        }
+
+        /// <summary>
+        /// Задание 4.3: подсчёт количества мяуканий кота после работы метода
+        /// </summary>
+        static void Task4_3()
+        {
+            Console.WriteLine("\n--- Задание 4.3: Количество мяуканий ---");
+
+            // Создаём кота и оборачиваем в шаблонный декоратор, реализующий IMeowable
+            var m = new MeowCounterDecorator<Cat>(new Cat("Барсик"));
+
+            // Передаём ссылку на обёрнутого кота в метод из предыдущего задания
+            for (int i = 0; i < 5; i++)
+            {
+                MakeAllMeow(m);
+            }
+
+            // Вывод: кот мяукал 5 раз
+            Console.WriteLine($"кот мяукал {m.MeowCount} {GetTimesWord(m.MeowCount)}");
+
+            Console.WriteLine("\n--- Проверка с пользовательским вводом ---");
+            string catName = ConsoleHelper.ReadString("Введите имя кота", defaultValue: "Мурзик");
+            int callsCount = ConsoleHelper.ReadInt(
+                "Сколько раз вызвать метод MakeAllMeow для кота",
+                defaultValue: 3,
+                validator: n => n >= 1 && n <= 100,
+                validationError: "Количество вызовов должно быть целым числом от 1 до 100.");
+
+            var customCat = new MeowCounterDecorator<Cat>(new Cat(catName));
+
+            for (int i = 0; i < callsCount; i++)
+            {
+                MakeAllMeow(customCat);
+            }
+
+            Console.WriteLine($"кот ({customCat.Meowable.Name}) мяукал {customCat.MeowCount} {GetTimesWord(customCat.MeowCount)}");
+        }
+
+        static string GetTimesWord(int count)
+        {
+            int mod100 = count % 100;
+            if (mod100 >= 11 && mod100 <= 14)
+            {
+                return "раз";
+            }
+
+            return (count % 10) switch
+            {
+                2 or 3 or 4 => "раза",
+                _ => "раз"
+            };
         }
     }
 }
