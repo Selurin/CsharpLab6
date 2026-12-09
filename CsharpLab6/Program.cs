@@ -2,10 +2,20 @@
 
 namespace CsharpLab6
 {
+    /// <summary>
+    /// Главный класс приложения, содержащий точку входа и обработчики заданий лабораторной работы №6.
+    /// </summary>
     internal class Program
     {
+        /// <summary>
+        /// Экземпляр калькулятора, используемый для демонстрации работы делегатов.
+        /// </summary>
         private static readonly Calculator _calculator = new();
 
+        /// <summary>
+        /// Точка входа в приложение. Настраивает кодировку консоли, формирует меню заданий и запускает цикл выбора.
+        /// </summary>
+        /// <param name="args">Аргументы командной строки.</param>
         static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
@@ -25,7 +35,7 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        ///     Задание 1.1: создание и вызов экземпляров делегата MathOperation
+        /// Задание 1.1: создание и вызов экземпляров делегата <see cref="MathOperation"/> для базовых арифметических операций.
         /// </summary>
         static void Task1_1()
         {
@@ -49,8 +59,9 @@ namespace CsharpLab6
                 Console.WriteLine("Ошибка: результат вычисления вышел за пределы диапазона типа int.");
             }
         }
+
         /// <summary>
-        /// Задание 1.2: передача методов в Calculate через делегат
+        /// Задание 1.2: передача методов калькулятора в метод <see cref="Calculate"/> через делегат.
         /// </summary>
         static void Task1_2()
         {
@@ -75,13 +86,20 @@ namespace CsharpLab6
             }
         }
 
+        /// <summary>
+        /// Выполняет вычисление над двумя целыми числами с использованием переданного делегата операции.
+        /// </summary>
+        /// <param name="a">Первый операнд.</param>
+        /// <param name="b">Второй операнд.</param>
+        /// <param name="op">Делегат арифметической операции.</param>
+        /// <returns>Результат выполнения операции <paramref name="op"/>.</returns>
         static int Calculate(int a, int b, MathOperation op)
         {
             return _calculator.Calculate(a, b, op);
         }
 
         /// <summary>
-        /// Задание 2.1: проверка строки на палиндром
+        /// Задание 2.1: проверка введённой пользователем строки на палиндром с помощью расширяющего метода <see cref="StringExtensions.IsPalindrome"/>.
         /// </summary>
         static void Task2_1()
         {
@@ -96,7 +114,7 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Задание 2.2: сумма чётных элементов списка
+        /// Задание 2.2: вычисление суммы чётных элементов списка с помощью расширяющего метода <see cref="ListExtensions.SumEven"/>.
         /// </summary>
         static void Task2_2()
         {
@@ -125,8 +143,9 @@ namespace CsharpLab6
                 Console.WriteLine("Ошибка: сумма чётных элементов вышла за пределы диапазона типа int.");
             }
         }
+
         /// <summary>
-        /// Задание 3.1: проекция объекта Book в анонимный тип
+        /// Задание 3.1: создание экземпляра <see cref="Book"/> и его проекция в объект анонимного типа со свойствами названия и автора.
         /// </summary>
         static void Task3_1()
         {
@@ -158,14 +177,14 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Задание 3.2: массив из 5 объектов анонимного типа со случайными координатами
+        /// Задание 3.2: генерация и вывод массива из пяти объектов анонимного типа со случайными координатами.
         /// </summary>
         static void Task3_2()
         {
             Console.WriteLine("\n--- Задание 3.2: Массив анонимных типов ---");
 
             int min = ConsoleHelper.ReadInt("Введите минимальное значение координаты");
-                
+
 
             int max = ConsoleHelper.ReadInt(
                 "Введите максимальное значение координаты",
@@ -189,6 +208,9 @@ namespace CsharpLab6
             }
         }
 
+        /// <summary>
+        /// Задание 4.1: демонстрация работы класса <see cref="Cat"/> и подсчёта мяуканий через декоратор <see cref="MeowCounterDecorator{T}"/>.
+        /// </summary>
         static void Task4_1()
         {
             Console.WriteLine("\n--- Задание 4: Кот ---");
@@ -216,6 +238,12 @@ namespace CsharpLab6
             Console.WriteLine($"Всего мяуканий для \"{customName}\": {customCatDecorator.MeowCount}");
         }
 
+        /// <summary>
+        /// Вызывает метод <see cref="IMeowable.meow"/> у каждого объекта в переданной коллекции.
+        /// </summary>
+        /// <param name="meowables">Набор объектов, реализующих интерфейс <see cref="IMeowable"/>.</param>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если коллекция <paramref name="meowables"/> равна <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">Выбрасывается, если один из элементов коллекции равен <see langword="null"/>.</exception>
         static void MakeAllMeow(IEnumerable<IMeowable> meowables)
         {
             ArgumentNullException.ThrowIfNull(meowables);
@@ -230,8 +258,16 @@ namespace CsharpLab6
                 item.meow();
             }
         }
+
+        /// <summary>
+        /// Перегрузка метода <see cref="MakeAllMeow(IEnumerable{IMeowable})"/> для передачи одного или нескольких мяукающих объектов напрямую.
+        /// </summary>
+        /// <param name="meowables">Массив объектов, реализующих интерфейс <see cref="IMeowable"/>.</param>
         static void MakeAllMeow(params IMeowable[] meowables) => MakeAllMeow((IEnumerable<IMeowable>)meowables);
 
+        /// <summary>
+        /// Задание 4.2: тестирование полиморфного вызова <see cref="MakeAllMeow(IEnumerable{IMeowable})"/> на нескольких котах и объектах <see cref="RobotCat"/>.
+        /// </summary>
         static void Task4_2()
         {
             Console.WriteLine("\n--- Задание 4.2: Интерфейс Мяуканье ---");
@@ -291,7 +327,7 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Задание 4.3: подсчёт количества мяуканий кота после работы метода
+        /// Задание 4.3: подсчёт количества мяуканий кота после завершения работы метода <see cref="MakeAllMeow(IMeowable[])"/>.
         /// </summary>
         static void Task4_3()
         {
@@ -327,6 +363,11 @@ namespace CsharpLab6
             Console.WriteLine($"кот ({customCat.Meowable.Name}) мяукал {customCat.MeowCount} {GetTimesWord(customCat.MeowCount)}");
         }
 
+        /// <summary>
+        /// Возвращает правильную форму слова «раз» в зависимости от переданного числительного.
+        /// </summary>
+        /// <param name="count">Количественное числительное.</param>
+        /// <returns>Слово «раз» или «раза», согласованное с числом <paramref name="count"/>.</returns>
         static string GetTimesWord(int count)
         {
             int mod100 = count % 100;
