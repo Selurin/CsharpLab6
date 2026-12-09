@@ -13,6 +13,8 @@ namespace CsharpLab6
             var menu = new LabMenu();
             menu.Add("1.1", "Калькулятор: базовый делегат MathOperation", Task1_1);
             menu.Add("1.2", "Калькулятор: делегат как параметр (Calculate)", Task1_2);
+            menu.Add("2.1", "Расширяющий метод string.IsPalindrome()", Task2_1);
+            menu.Add("2.2", "Расширяющий метод List<int>.SumEven()", Task2_2);
 
             menu.Run();
         }
@@ -71,6 +73,52 @@ namespace CsharpLab6
         static int Calculate(int a, int b, MathOperation op)
         {
             return _calculator.Calculate(a, b, op);
+        }
+
+        /// <summary>
+        /// Задание 2.1: проверка строки на палиндром
+        /// </summary>
+        static void Task2_1()
+        {
+            Console.WriteLine("\n--- Задание 2.1: Расширяющий метод IsPalindrome ---");
+
+            string text = ConsoleHelper.ReadString("Введите строку для проверки");
+            bool isPalindrome = text.IsPalindrome();
+
+            Console.WriteLine(isPalindrome
+                ? $"Строка \"{text}\" является палиндромом."
+                : $"Строка \"{text}\" не является палиндромом.");
+        }
+
+        /// <summary>
+        /// Задание 2.2: сумма чётных элементов списка
+        /// </summary>
+        static void Task2_2()
+        {
+            Console.WriteLine("\n--- Задание 2.2: Расширяющий метод SumEven ---");
+
+            int count = ConsoleHelper.ReadInt(
+                "Введите количество элементов списка",
+                validator: n => n >= 0,
+                validationError: "Количество элементов не может быть отрицательным.");
+
+            var numbers = new List<int>(count);
+            for (int i = 0; i < count; i++)
+            {
+                int item = ConsoleHelper.ReadInt($"Введите элемент [{i + 1}]");
+                numbers.Add(item);
+            }
+
+            try
+            {
+                int evenSum = numbers.SumEven();
+                Console.WriteLine($"Список: [{string.Join(", ", numbers)}]");
+                Console.WriteLine($"Сумма чётных элементов: {evenSum}");
+            }
+            catch (OverflowException)
+            {
+                Console.WriteLine("Ошибка: сумма чётных элементов вышла за пределы диапазона типа int.");
+            }
         }
     }
 }

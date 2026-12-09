@@ -15,7 +15,7 @@
             do
             {
                 PrintMenu();
-                Console.Write("Введите номер задачи (например, 1.3 или 13) или 0 для выхода: ");
+                Console.Write("Введите номер задачи (например, 1.1 или 11) или 0 для выхода: ");
                 choice = Console.ReadLine()?.Trim() ?? "";
 
                 if (choice == "0")
