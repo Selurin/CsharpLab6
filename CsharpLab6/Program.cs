@@ -17,6 +17,8 @@ namespace CsharpLab6
             menu.Add("2.2", "Расширяющий метод List<int>.SumEven()", Task2_2);
             menu.Add("3.1", "Анонимный тип из объекта Book", Task3_1);
             menu.Add("3.2", "Массив анонимных типов (координаты)", Task3_2);
+            menu.Add("4.1", "Кот и декоратор подсчёта мяуканий", Task4_1);
+            menu.Add("4.2", "Интерфейс Мяуканье: вызов meow() для набора объектов", Task4_2);
 
             menu.Run();
         }
@@ -184,6 +186,106 @@ namespace CsharpLab6
             {
                 Console.WriteLine($"Точка {i + 1}: X = {coordinates[i].X}, Y = {coordinates[i].Y}");
             }
+        }
+
+        static void Task4_1()
+        {
+            Console.WriteLine("\n--- Задание 4: Кот ---");
+
+            Cat barsik = new Cat("Барсик");
+            var decoratedBarsik = new MeowCounterDecorator<Cat>(barsik);
+
+            Console.WriteLine(decoratedBarsik);
+            decoratedBarsik.Meow();
+            decoratedBarsik.Meow(3);
+            Console.WriteLine($"Всего мяуканий (по счётчику декоратора): {decoratedBarsik.MeowCount}");
+
+            Console.WriteLine("\n--- Проверка с пользовательским вводом ---");
+            string customName = ConsoleHelper.ReadString("Введите имя нового кота", defaultValue: "Мурзик");
+            int repeatCount = ConsoleHelper.ReadInt(
+                "Сколько раз кот должен помяукать (N)",
+                defaultValue: 2,
+                validator: n => n >= 1 && n <= 100,
+                validationError: "Количество мяуканий должно быть целым числом от 1 до 100.");
+
+            var customCatDecorator = new MeowCounterDecorator<Cat>(new Cat(customName));
+            Console.WriteLine(customCatDecorator);
+            customCatDecorator.Meow();
+            customCatDecorator.Meow(repeatCount);
+            Console.WriteLine($"Всего мяуканий для \"{customName}\": {customCatDecorator.MeowCount}");
+        }
+
+        static void MakeAllMeow(IEnumerable<IMeowable> meowables)
+        {
+            ArgumentNullException.ThrowIfNull(meowables);
+
+            foreach (IMeowable item in meowables)
+            {
+                if (item is null)
+                {
+                    throw new ArgumentException("Коллекция содержит пустой элемент (null).", nameof(meowables));
+                }
+
+                item.meow();
+            }
+        }
+
+        static void Task4_2()
+        {
+            Console.WriteLine("\n--- Задание 4.2: Интерфейс Мяуканье ---");
+
+            var trackedBarsik = new MeowCounterDecorator<Cat>(new Cat("Барсик"));
+            var trackedRobot = new MeowCounterDecorator<RobotCat>(new RobotCat("RX-78"));
+
+            var presetGroup = new List<IMeowable>
+            {
+                trackedBarsik,
+                new Cat("Мурзик"),
+                new Cat("Рыжик"),
+                trackedRobot,
+                new RobotCat("NekoBot-2000")
+            };
+
+            Console.WriteLine("Вызов MakeAllMeow для готового набора объектов:");
+            MakeAllMeow(presetGroup);
+            Console.WriteLine($"Счётчик декоратора для Барсика: {trackedBarsik.MeowCount}");
+            Console.WriteLine($"Счётчик декоратора для RX-78:   {trackedRobot.MeowCount}");
+
+            Console.WriteLine("\n--- Добавление своих объектов в общий список ---");
+            int catsCount = ConsoleHelper.ReadInt(
+                "Сколько котов добавить",
+                defaultValue: 1,
+                validator: n => n >= 0 && n <= 20,
+                validationError: "Введите целое число от 0 до 20.");
+
+            int robotsCount = ConsoleHelper.ReadInt(
+                "Сколько робокотов добавить",
+                defaultValue: 1,
+                validator: n => n >= 0 && n <= 20,
+                validationError: "Введите целое число от 0 до 20.");
+
+            var userGroup = new List<IMeowable>(catsCount + robotsCount);
+
+            for (int i = 0; i < catsCount; i++)
+            {
+                string catName = ConsoleHelper.ReadString($"Введите имя кота [{i + 1}]");
+                userGroup.Add(new Cat(catName));
+            }
+
+            for (int i = 0; i < robotsCount; i++)
+            {
+                string modelName = ConsoleHelper.ReadString($"Введите модель робокота [{i + 1}]");
+                userGroup.Add(new RobotCat(modelName));
+            }
+
+            if (userGroup.Count == 0)
+            {
+                Console.WriteLine("Список пуст — некому мяукать.");
+                return;
+            }
+
+            Console.WriteLine("\nРезультат вызова MakeAllMeow для введённых объектов:");
+            MakeAllMeow(userGroup);
         }
     }
 }
