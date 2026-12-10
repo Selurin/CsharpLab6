@@ -15,7 +15,8 @@
         /// </summary>
         /// <param name="model">Название модели робокота.</param>
         /// <exception cref="ArgumentException">
-        /// Выбрасывается, если <paramref name="model"/> является <see langword="null"/>, пустой строкой или состоит только из пробелов.
+        /// Выбрасывается, если <paramref name="model"/> является <see langword="null"/>, пустой строкой или состоит 
+        /// только из пробелов.
         /// </exception>
         public RobotCat(string model)
         {

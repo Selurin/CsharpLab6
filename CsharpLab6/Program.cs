@@ -35,7 +35,8 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Задание 1.1: создание и вызов экземпляров делегата <see cref="MathOperation"/> для базовых арифметических операций.
+        /// Задание 1.1: создание и вызов экземпляров делегата <see cref="MathOperation"/> для базовых арифметических 
+        /// операций.
         /// </summary>
         static void Task1_1()
         {
@@ -99,7 +100,8 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Задание 2.1: проверка введённой пользователем строки на палиндром с помощью расширяющего метода <see cref="StringExtensions.IsPalindrome"/>.
+        /// Задание 2.1: проверка введённой пользователем строки на палиндром с помощью расширяющего метода 
+        /// <see cref="StringExtensions.IsPalindrome"/>.
         /// </summary>
         static void Task2_1()
         {
@@ -114,7 +116,8 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Задание 2.2: вычисление суммы чётных элементов списка с помощью расширяющего метода <see cref="ListExtensions.SumEven"/>.
+        /// Задание 2.2: вычисление суммы чётных элементов списка с помощью расширяющего метода 
+        /// <see cref="ListExtensions.SumEven"/>.
         /// </summary>
         static void Task2_2()
         {
@@ -145,7 +148,8 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Задание 3.1: создание экземпляра <see cref="Book"/> и его проекция в объект анонимного типа со свойствами названия и автора.
+        /// Задание 3.1: создание экземпляра <see cref="Book"/> и его проекция в объект анонимного типа со свойствами 
+        /// названия и автора.
         /// </summary>
         static void Task3_1()
         {
@@ -209,7 +213,8 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Задание 4.1: демонстрация работы класса <see cref="Cat"/> и подсчёта мяуканий через декоратор <see cref="MeowCounterDecorator{T}"/>.
+        /// Задание 4.1: демонстрация работы класса <see cref="Cat"/> и подсчёта мяуканий через декоратор 
+        /// <see cref="MeowCounterDecorator{T}"/>.
         /// </summary>
         static void Task4_1()
         {
@@ -242,8 +247,10 @@ namespace CsharpLab6
         /// Вызывает метод <see cref="IMeowable.meow"/> у каждого объекта в переданной коллекции.
         /// </summary>
         /// <param name="meowables">Набор объектов, реализующих интерфейс <see cref="IMeowable"/>.</param>
-        /// <exception cref="ArgumentNullException">Выбрасывается, если коллекция <paramref name="meowables"/> равна <see langword="null"/>.</exception>
-        /// <exception cref="ArgumentException">Выбрасывается, если один из элементов коллекции равен <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если коллекция <paramref name="meowables"/> равна 
+        /// <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">Выбрасывается, если один из элементов коллекции равен 
+        /// <see langword="null"/>.</exception>
         static void MakeAllMeow(IEnumerable<IMeowable> meowables)
         {
             ArgumentNullException.ThrowIfNull(meowables);
@@ -260,13 +267,15 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Перегрузка метода <see cref="MakeAllMeow(IEnumerable{IMeowable})"/> для передачи одного или нескольких мяукающих объектов напрямую.
+        /// Перегрузка метода <see cref="MakeAllMeow(IEnumerable{IMeowable})"/> для передачи одного или нескольких 
+        /// мяукающих объектов напрямую.
         /// </summary>
         /// <param name="meowables">Массив объектов, реализующих интерфейс <see cref="IMeowable"/>.</param>
         static void MakeAllMeow(params IMeowable[] meowables) => MakeAllMeow((IEnumerable<IMeowable>)meowables);
 
         /// <summary>
-        /// Задание 4.2: тестирование полиморфного вызова <see cref="MakeAllMeow(IEnumerable{IMeowable})"/> на нескольких котах и объектах <see cref="RobotCat"/>.
+        /// Задание 4.2: тестирование полиморфного вызова <see cref="MakeAllMeow(IEnumerable{IMeowable})"/> 
+        /// на нескольких котах и объектах <see cref="RobotCat"/>.
         /// </summary>
         static void Task4_2()
         {
@@ -327,7 +336,8 @@ namespace CsharpLab6
         }
 
         /// <summary>
-        /// Задание 4.3: подсчёт количества мяуканий кота после завершения работы метода <see cref="MakeAllMeow(IMeowable[])"/>.
+        /// Задание 4.3: подсчёт количества мяуканий кота после завершения работы метода 
+        /// <see cref="MakeAllMeow(IMeowable[])"/>.
         /// </summary>
         static void Task4_3()
         {
@@ -360,7 +370,8 @@ namespace CsharpLab6
                 MakeAllMeow(customCat);
             }
 
-            Console.WriteLine($"кот ({customCat.Meowable.Name}) мяукал {customCat.MeowCount} {GetTimesWord(customCat.MeowCount)}");
+            Console.WriteLine($"кот ({customCat.Meowable.Name}) мяукал {customCat.MeowCount} " +
+                $"{GetTimesWord(customCat.MeowCount)}");
         }
 
         /// <summary>

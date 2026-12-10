@@ -22,7 +22,8 @@
         /// Инициализирует новый экземпляр класса <see cref="MeowCounterDecorator{T}"/> для указанного объекта.
         /// </summary>
         /// <param name="meowable">Объект, вызовы мяуканья которого необходимо подсчитывать.</param>
-        /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="meowable"/> равен <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="meowable"/> равен 
+        /// <see langword="null"/>.</exception>
         public MeowCounterDecorator(T meowable)
         {
             ArgumentNullException.ThrowIfNull(meowable);
@@ -44,7 +45,8 @@
         public void Meow() => meow();
 
         /// <summary>
-        /// Увеличивает счётчик на <paramref name="n"/> и вызывает серию из <paramref name="n"/> мяуканий у обёрнутого объекта.
+        /// Увеличивает счётчик на <paramref name="n"/> и вызывает серию из <paramref name="n"/> мяуканий у 
+        /// обёрнутого объекта.
         /// </summary>
         /// <param name="n">Количество мяуканий (должно быть не меньше 1).</param>
         /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если <paramref name="n"/> меньше 1.</exception>
@@ -73,7 +75,8 @@
         /// <summary>
         /// Возвращает строковое представление обёрнутого объекта.
         /// </summary>
-        /// <returns>Строка, возвращаемая методом <see cref="object.ToString"/> исходного объекта, или пустая строка.</returns>
+        /// <returns>Строка, возвращаемая методом <see cref="object.ToString"/> исходного объекта, или пустая строка.
+        /// </returns>
         public override string ToString() => _meowable.ToString() ?? string.Empty;
     }
 }

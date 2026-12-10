@@ -10,8 +10,10 @@
         /// </summary>
         /// <param name="numbers">Исходный список целых чисел.</param>
         /// <returns>Сумма чётных элементов списка <paramref name="numbers"/>.</returns>
-        /// <exception cref="ArgumentNullException">Выбрасывается, если список <paramref name="numbers"/> равен <see langword="null"/>.</exception>
-        /// <exception cref="OverflowException">Выбрасывается, если сумма чётных чисел выходит за пределы диапазона типа <see cref="int"/>.</exception>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если список <paramref name="numbers"/> равен 
+        /// <see langword="null"/>.</exception>
+        /// <exception cref="OverflowException">Выбрасывается, если сумма чётных чисел выходит за пределы диапазона типа
+        /// <see cref="int"/>.</exception>
         public static int SumEven(this List<int> numbers)
         {
             ArgumentNullException.ThrowIfNull(numbers);
