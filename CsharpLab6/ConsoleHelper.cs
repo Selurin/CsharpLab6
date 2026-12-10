@@ -8,15 +8,19 @@ namespace CsharpLab6
     public static class ConsoleHelper
     {
         /// <summary>
-        /// Считывает из консоли значение типа <typeparamref name="T"/> с поддержкой значения по умолчанию и пользовательской проверки.
+        /// Считывает из консоли значение типа <typeparamref name="T"/> с поддержкой значения по умолчанию и 
+        /// пользовательской проверки.
         /// </summary>
-        /// <typeparam name="T">Значимый тип данных, поддерживающий парсинг через <see cref="IParsable{TSelf}"/>.</typeparam>
+        /// <typeparam name="T">Значимый тип данных, поддерживающий парсинг через <see cref="IParsable{TSelf}"/>.
+        /// </typeparam>
         /// <param name="prompt">Текст приглашения ко вводу.</param>
         /// <param name="errorMessage">Сообщение об ошибке при неверном формате введённых данных.</param>
         /// <param name="defaultValue">Значение по умолчанию, возвращаемое при пустом вводе (нажатии Enter).</param>
         /// <param name="validator">Дополнительный предикат для проверки корректности распарсенного значения.</param>
-        /// <param name="validationError">Сообщение об ошибке, если значение не прошло проверку <paramref name="validator"/>.</param>
-        /// <returns>Корректное значение типа <typeparamref name="T"/>, введённое пользователем или взятое по умолчанию.</returns>
+        /// <param name="validationError">Сообщение об ошибке, если значение не прошло проверку 
+        /// <paramref name="validator"/>.</param>
+        /// <returns>Корректное значение типа <typeparamref name="T"/>, введённое пользователем или взятое по умолчанию.
+        /// </returns>
         public static T Read<T>(
             string prompt,
             string errorMessage = "Неверный формат данных. Попробуйте ещё раз.",
@@ -33,16 +37,13 @@ namespace CsharpLab6
 
                 string input = Console.ReadLine()?.Trim() ?? string.Empty;
 
-                // Если нажали Enter и передано значение по умолчанию
                 if (string.IsNullOrWhiteSpace(input) && defaultValue.HasValue)
                 {
                     return defaultValue.Value;
                 }
 
-                // Парсим в нужный тип T
                 if (T.TryParse(input, CultureInfo.CurrentCulture, out T result))
                 {
-                    // Если задано дополнительное условие (например, x => x > 0), проверяем его
                     if (validator != null && !validator(result))
                     {
                         Console.WriteLine(validationError);
@@ -108,7 +109,8 @@ namespace CsharpLab6
         /// </summary>
         /// <param name="prompt">Текст приглашения ко вводу.</param>
         /// <param name="defaultValue">Строка по умолчанию, возвращаемая при пустом вводе.</param>
-        /// <param name="allowEmpty">Флаг, разрешающий возврат пустой строки, если не задано <paramref name="defaultValue"/>.</param>
+        /// <param name="allowEmpty">Флаг, разрешающий возврат пустой строки, если не задано 
+        /// <paramref name="defaultValue"/>.</param>
         /// <returns>Введённая пользователем строка или значение по умолчанию.</returns>
         public static string ReadString(string prompt, string? defaultValue = null, bool allowEmpty = false)
         {

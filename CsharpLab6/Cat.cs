@@ -15,7 +15,8 @@
         /// </summary>
         /// <param name="name">Имя кота.</param>
         /// <exception cref="ArgumentException">
-        /// Выбрасывается, если <paramref name="name"/> является <see langword="null"/>, пустой строкой или состоит только из пробелов.
+        /// Выбрасывается, если <paramref name="name"/> является <see langword="null"/>, пустой строкой или 
+        /// состоит только из пробелов.
         /// </exception>
         public Cat(string name)
         {

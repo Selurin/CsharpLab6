@@ -343,16 +343,13 @@ namespace CsharpLab6
         {
             Console.WriteLine("\n--- Задание 4.3: Количество мяуканий ---");
 
-            // Создаём кота и оборачиваем в шаблонный декоратор, реализующий IMeowable
             var m = new MeowCounterDecorator<Cat>(new Cat("Барсик"));
 
-            // Передаём ссылку на обёрнутого кота в метод из предыдущего задания
             for (int i = 0; i < 5; i++)
             {
                 MakeAllMeow(m);
             }
 
-            // Вывод: кот мяукал 5 раз
             Console.WriteLine($"кот мяукал {m.MeowCount} {GetTimesWord(m.MeowCount)}");
 
             Console.WriteLine("\n--- Проверка с пользовательским вводом ---");
